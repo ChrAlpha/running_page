@@ -441,6 +441,10 @@ const getMapStyle = (vendor: string, styleName: string, token: string) => {
   if (vendor === 'maptiler' || vendor === 'stadiamaps') {
     return style + token;
   }
+  if (vendor === 'maplibre') {
+    // MapLibre styles are objects, not URLs
+    return style;
+  }
   return style;
 };
 

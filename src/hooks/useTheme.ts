@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { MAP_TILE_STYLE_LIGHT, MAP_TILE_STYLE_DARK } from '@/utils/const';
+import { MAP_TILE_STYLE_LIGHT, MAP_TILE_STYLE_DARK, MAP_TILE_VENDOR } from '@/utils/const';
 
 export type Theme = 'light' | 'dark';
 
@@ -12,6 +12,11 @@ export const THEME_CHANGE_EVENT = 'theme-change';
  * @returns The appropriate map style for the theme
  */
 export const getMapThemeFromCurrentTheme = (theme: Theme): string => {
+  if (MAP_TILE_VENDOR === 'maplibre') {
+    // Use MapLibre-specific style names
+    return theme === 'dark' ? 'osm-dark' : 'positron';
+  }
+  // Use original style names for other vendors
   if (theme === 'dark') return MAP_TILE_STYLE_DARK;
   return MAP_TILE_STYLE_LIGHT;
 };
@@ -23,20 +28,30 @@ export const getMapThemeFromCurrentTheme = (theme: Theme): string => {
 export const useMapTheme = () => {
   // Initialize map theme based on current settings, default to dark
   const [mapTheme, setMapTheme] = useState(() => {
-    if (typeof window === 'undefined') return MAP_TILE_STYLE_DARK;
+    if (typeof window === 'undefined') {
+      return MAP_TILE_VENDOR === 'maplibre' ? 'osm-dark' : MAP_TILE_STYLE_DARK;
+    }
 
     // Check for explicit theme in DOM
     const dataTheme = document.documentElement.getAttribute('data-theme');
-    if (dataTheme === 'dark') return MAP_TILE_STYLE_DARK;
-    if (dataTheme === 'light') return MAP_TILE_STYLE_LIGHT;
+    if (dataTheme === 'dark') {
+      return MAP_TILE_VENDOR === 'maplibre' ? 'osm-dark' : MAP_TILE_STYLE_DARK;
+    }
+    if (dataTheme === 'light') {
+      return MAP_TILE_VENDOR === 'maplibre' ? 'positron' : MAP_TILE_STYLE_LIGHT;
+    }
 
     // Check for saved theme in localStorage
     const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') return MAP_TILE_STYLE_DARK;
-    if (savedTheme === 'light') return MAP_TILE_STYLE_LIGHT;
+    if (savedTheme === 'dark') {
+      return MAP_TILE_VENDOR === 'maplibre' ? 'osm-dark' : MAP_TILE_STYLE_DARK;
+    }
+    if (savedTheme === 'light') {
+      return MAP_TILE_VENDOR === 'maplibre' ? 'positron' : MAP_TILE_STYLE_LIGHT;
+    }
 
     // Default to dark theme
-    return MAP_TILE_STYLE_DARK;
+    return MAP_TILE_VENDOR === 'maplibre' ? 'osm-dark' : MAP_TILE_STYLE_DARK;
   });
 
   /**
@@ -55,16 +70,16 @@ export const useMapTheme = () => {
     // 2. localStorage setting
     // 3. Default to dark theme
     if (dataTheme === 'dark') {
-      newTheme = MAP_TILE_STYLE_DARK;
+      newTheme = MAP_TILE_VENDOR === 'maplibre' ? 'osm-dark' : MAP_TILE_STYLE_DARK;
     } else if (dataTheme === 'light') {
-      newTheme = MAP_TILE_STYLE_LIGHT;
+      newTheme = MAP_TILE_VENDOR === 'maplibre' ? 'positron' : MAP_TILE_STYLE_LIGHT;
     } else if (!dataTheme && savedTheme === 'dark') {
-      newTheme = MAP_TILE_STYLE_DARK;
+      newTheme = MAP_TILE_VENDOR === 'maplibre' ? 'osm-dark' : MAP_TILE_STYLE_DARK;
     } else if (!dataTheme && savedTheme === 'light') {
-      newTheme = MAP_TILE_STYLE_LIGHT;
+      newTheme = MAP_TILE_VENDOR === 'maplibre' ? 'positron' : MAP_TILE_STYLE_LIGHT;
     } else {
       // Default to dark theme
-      newTheme = MAP_TILE_STYLE_DARK;
+      newTheme = MAP_TILE_VENDOR === 'maplibre' ? 'osm-dark' : MAP_TILE_STYLE_DARK;
     }
 
     // Only update if theme has changed

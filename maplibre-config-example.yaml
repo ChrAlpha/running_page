@@ -1,0 +1,19 @@
+# Example configuration for using MapLibre GL JS instead of Mapbox GL JS
+# This reduces API costs by using free OpenStreetMap-based tiles
+
+# To use MapLibre GL JS, update src/utils/const.ts:
+# Change MAP_TILE_VENDOR from 'mapbox' to 'maplibre'
+
+# Benefits of MapLibre:
+# - No API token required for basic usage
+# - Uses free OpenStreetMap-based tiles
+# - Reduces dependency on commercial mapping services
+# - Open source alternative to Mapbox GL JS
+
+# Available MapLibre map styles:
+# - 'osm-bright': Standard OpenStreetMap style (light theme)
+# - 'osm-dark': Dark theme using CartoDB dark tiles
+# - 'positron': Minimal light theme using CartoDB positron tiles
+
+# Note: MapLibre doesn't support Chinese language localization
+# like Mapbox does, but all map functionality works the same
