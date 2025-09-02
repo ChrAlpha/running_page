@@ -47,6 +47,15 @@ import './mapbox.css';
 import LightsControl from '@/components/RunMap/LightsControl';
 import { useMapTheme, useThemeChangeCounter } from '@/hooks/useTheme';
 
+// Dynamic imports for MapLibre when needed
+let maplibregl: any = null;
+const loadMapLibre = async () => {
+  if (!maplibregl && MAP_TILE_VENDOR === 'maplibre') {
+    maplibregl = await import('maplibre-gl');
+  }
+  return maplibregl;
+};
+
 interface IRunMapProps {
   title: string;
   viewState: IViewState;
@@ -182,7 +191,8 @@ const RunMap = ({
     (ref: MapRef) => {
       if (ref !== null) {
         const map = ref.getMap();
-        if (map && IS_CHINESE) {
+        if (map && IS_CHINESE && MAP_TILE_VENDOR !== 'maplibre') {
+          // MapboxLanguage is only compatible with Mapbox, not MapLibre
           map.addControl(new MapboxLanguage({ defaultLanguage: 'zh-Hans' }));
         }
         // all style resources have been downloaded
@@ -193,7 +203,8 @@ const RunMap = ({
           if (event.dataType !== 'style' || mapRef.current) {
             return;
           }
-          if (!ROAD_LABEL_DISPLAY) {
+          if (!ROAD_LABEL_DISPLAY && MAP_TILE_VENDOR !== 'maplibre') {
+            // Road label removal is handled differently for MapLibre raster tiles
             const layers = map.getStyle().layers;
             const labelLayerNames = layers
               .filter(

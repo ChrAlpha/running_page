@@ -219,17 +219,20 @@ export const HIKING_COLOR = 'rgb(151,51,255)';
 export const WALKING_COLOR = HIKING_COLOR;
 export const SWIMMING_COLOR = 'rgb(255,51,51)';
 
-// map tiles vendor, maptiler or mapbox or stadiamaps
+// map tiles vendor, maptiler or mapbox or stadiamaps or maplibre
 // if you want to use maptiler, set the access token in MAP_TILE_ACCESS_TOKEN
+// maplibre uses free OpenStreetMap-based tiles and doesn't require an API token
 export const MAP_TILE_VENDOR = 'mapbox';
 
 // map tiles style name, see MAP_TILE_STYLES for more details
+// For MapLibre: 'osm-bright' (light), 'osm-dark' (dark), 'positron' (light minimal)
 export const MAP_TILE_STYLE_LIGHT = 'light-v10';
 export const MAP_TILE_STYLE_DARK = 'dark-v10';
 
 // access token. you can apply a new one, it's free.
 // maptiler: Gt5R0jT8tuIYxW6sNrAg | sign up at https://cloud.maptiler.com/auth/widget
 // stadiamaps: 8a769c5a-9125-4936-bdcf-a6b90cb5d0a4 | sign up at https://client.stadiamaps.com/signup/
+// maplibre: No token required for OpenStreetMap-based tiles
 export const MAP_TILE_ACCESS_TOKEN = 'Gt5R0jT8tuIYxW6sNrAg';
 
 export const MAP_TILE_STYLES = {
@@ -275,6 +278,88 @@ export const MAP_TILE_STYLES = {
     'light-v11': 'mapbox://styles/mapbox/light-v11',
     'navigation-night': 'mapbox://styles/mapbox/navigation-night-v1',
     'satellite-streets-v12': 'mapbox://styles/mapbox/satellite-streets-v12',
+  },
+
+  // MapLibre GL JS with free OpenStreetMap-based tiles
+  // No API key required - uses open data sources
+  maplibre: {
+    'osm-bright': {
+      version: 8,
+      sources: {
+        'osm-tiles': {
+          type: 'raster',
+          tiles: [
+            'https://a.tile.openstreetmap.org/{z}/{x}/{y}.png',
+            'https://b.tile.openstreetmap.org/{z}/{x}/{y}.png',
+            'https://c.tile.openstreetmap.org/{z}/{x}/{y}.png',
+          ],
+          tileSize: 256,
+          attribution:
+            '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        },
+      },
+      layers: [
+        {
+          id: 'osm-tiles',
+          type: 'raster',
+          source: 'osm-tiles',
+          minzoom: 0,
+          maxzoom: 19,
+        },
+      ],
+    },
+    'osm-dark': {
+      version: 8,
+      sources: {
+        'cartodb-dark': {
+          type: 'raster',
+          tiles: [
+            'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+            'https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+            'https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+            'https://d.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+          ],
+          tileSize: 256,
+          attribution:
+            '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, © <a href="https://carto.com/attribution">CARTO</a>',
+        },
+      },
+      layers: [
+        {
+          id: 'cartodb-dark',
+          type: 'raster',
+          source: 'cartodb-dark',
+          minzoom: 0,
+          maxzoom: 19,
+        },
+      ],
+    },
+    'positron': {
+      version: 8,
+      sources: {
+        'cartodb-positron': {
+          type: 'raster',
+          tiles: [
+            'https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+            'https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+            'https://c.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+            'https://d.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+          ],
+          tileSize: 256,
+          attribution:
+            '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, © <a href="https://carto.com/attribution">CARTO</a>',
+        },
+      },
+      layers: [
+        {
+          id: 'cartodb-positron',
+          type: 'raster',
+          source: 'cartodb-positron',
+          minzoom: 0,
+          maxzoom: 19,
+        },
+      ],
+    },
   },
   default: 'mapbox://styles/mapbox/dark-v10',
 };
